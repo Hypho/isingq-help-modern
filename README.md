@@ -4,6 +4,13 @@
 
 本原型用于评审伊辛云帮助中心。五个栏目共 27 个页面，支持电脑和手机浏览。下载本仓库的 `index.html` 后也能离线打开。入口页按任务选路，教程按步骤操作，实验区可以改输入和核对结果，参考页支持定位字段。
 
+## 怎样浏览
+
+- 顶部五个栏目分别记住当前标签页的阅读位置。再次点已选栏目，或使用目录题头的房子图标，返回该栏目首页。Ctrl K 搜索，按 ? 打开使用帮助。
+- [三分钟入门](https://hypho.github.io/isingq-help-modern/#intro?guide=1)显示当前步骤。[点钞与称重](https://hypho.github.io/isingq-help-modern/#intro?lab=counting)、[配送路线优化](https://hypho.github.io/isingq-help-modern/#intro?lab=route)、[基站分频](https://hypho.github.io/isingq-help-modern/#intro?lab=cut)也可以从“交互实验”单独打开。
+- 技术参考用 GET 和 POST 标出请求方式。案例中心默认收起场景目录。更新日志按组件筛选后，左侧只列出有记录的月份。
+- 手机点左上角打开目录，顶部五个栏目会留在原位，下面的文章列表可以独立滚动。
+
 ## 建议试用
 
 - [快速开始](https://hypho.github.io/isingq-help-modern/#intro?guide=1)　用点钞和称重理解两种计算思路，再看四个配送点如何建模。
