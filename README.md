@@ -2,14 +2,16 @@
 
 [打开在线演示](https://hypho.github.io/isingq-help-modern/)　·　[讨论现代版](https://github.com/Hypho/isingq-help-modern/discussions)　·　[对比优化版](https://hypho.github.io/isingq-help-classic/)
 
-这是供体验与讨论的帮助中心设计原型。首页按手中已有的材料分流。可以跟随六步入门，或进入实验台单独体验配送路线与基站分频。
+本原型用于评审伊辛云帮助中心。五个栏目共 27 个页面，支持电脑和手机浏览。下载本仓库的 `index.html` 后也能离线打开。入口页按任务选路，教程按步骤操作，实验区可以改输入和核对结果，参考页支持定位字段。
 
 ## 建议试用
 
-- [3 分钟入门](https://hypho.github.io/isingq-help-modern/#intro?guide=1)　试试点钞与称重，再看四个配送点如何建模。
-- [配送路线](https://hypho.github.io/isingq-help-modern/#intro?lab=route)　尝试缩短路线，看看能否解释结果是怎样计算出来的。
-- [选择使用方式](https://hypho.github.io/isingq-help-modern/#methods)　从业务问题、运筹模型或已有矩阵中选择自己的入口。
-- [技术参考](https://hypho.github.io/isingq-help-modern/#api)　尝试查找一个参数，运行离线模拟，核对返回结果。
+- [快速开始](https://hypho.github.io/isingq-help-modern/#intro?guide=1)　用点钞和称重理解两种计算思路，再看四个配送点如何建模。
+- [使用指南](https://hypho.github.io/isingq-help-modern/#methods)　从业务问题、已有模型或矩阵中选择起点，再按环境选择网页端、HTTP、Python 或 MCP。
+- [第一个 API 任务](https://hypho.github.io/isingq-help-modern/#first)　按步骤在本地验证，使用步骤条直接跳到“核验结果”。
+- [技术参考](https://hypho.github.io/isingq-help-modern/#api)　查找 `questionType`，切到 [SDK 方法](https://hypho.github.io/isingq-help-modern/#api:sdk) 搜索 `use_credit`。
+- [案例中心](https://hypho.github.io/isingq-help-modern/#cases)　搜索“旅行商 QUBO”，进入[配送实验](https://hypho.github.io/isingq-help-modern/#delivery)，核对调整前后的里程。
+- [更新日志](https://hypho.github.io/isingq-help-modern/#log)　筛选硬件或优解助手，查看对应版本的影响和来源。
 
 ## 怎样反馈
 
