@@ -7842,7 +7842,7 @@ function contextualLink(k,content,c,h){
 // also expose a guided mode, a live experiment or the months in a filtered release list.
 function nxDestination(s,selected){
  const on=s.id===selected,last=navMem.last[s.id],prior=last?.addr&&parseNav(last.addr);
- const resume=!on&&prior&&prior.section===s.id&&!prior.modal&&(addr(prior)!==s.home||last.y>72);
+ const resume=!on&&prior&&prior.section===s.id&&!prior.modal&&(addr(prior)!==s.home||last.y>72||rdCanResume(prior));
  const dest=resume?addr(prior):s.home;
  const hint=resume?'继续上次阅读 · '+nxPageLabel(prior):on?'返回'+s.label+'首页':'打开'+s.label+'首页';
  return {on,dest,hint,resume:!!resume}
@@ -9577,6 +9577,12 @@ const rdFilterSelector='main [data-param-filter],main [data-method-find],main [d
 function rdStateKey(r){
  return addr({...r,anchor:'',focus:''})
 }
+// A reference page can have meaningful state even when it still sits at y = 0.
+function rdCanResume(r){
+ const state=rdCache.get('doc:'+rdStateKey(r));
+ return !!(state&&(state.filter?.trim()||Number(state.topic)>0||state.detailsChanged||
+   (r.page==='api'&&(state.language===1||state.flow))))
+}
 function rdDetails(){
  return $$('main details:not(.rd-process,.rd-pop,.miniNav)').filter(n=>!n.closest('.mc-modal'))
 }
@@ -9590,6 +9596,7 @@ function rdSnapshot(){
  return {mark,dy:mark<0?0:nodes[mark].getBoundingClientRect().top,atTop:scrollY<3,atEnd:scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3,
   filter:f?.value||'',topic:$('.sf-library [data-topic][aria-pressed=true]')?.dataset.topic,
   language:externalFilter,os,lang,details:rdDetails().map(el=>el.open),test:activeTest,
+  detailsChanged:rdDetails().some(el=>el.dataset.rdInitial!==undefined&&String(el.open)!==el.dataset.rdInitial),
   flow:!!$('.rd-process[open]'),width:innerWidth,top:scrollY}
 }
 function rdRemember(){
@@ -9623,6 +9630,7 @@ function rdPrepare(snapshot){
  rdMovePrep();
  const prep=$('main [data-preflight]');
  if(prep&&innerWidth<=1230)prep.open=false;
+ for(const el of rdDetails())el.dataset.rdInitial=String(el.open);
  const field=$(rdFilterSelector);
  if(snapshot){
   const flow=$('.rd-process');if(flow)flow.open=snapshot.flow;
