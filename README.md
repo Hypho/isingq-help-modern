@@ -13,6 +13,13 @@
 - 技术参考用 GET 和 POST 标出请求方式。案例中心默认收起场景目录。更新日志按组件筛选后，左侧只列出有记录的月份。
 - 手机点左上角打开目录，顶部五个栏目会留在原位，下面的文章列表可以独立滚动。
 
+## 阅读与实验
+
+- 首页的“更多入口”保留接入方式、Agent、基站实验和规模演示。入门第三步可以播放、回看或直接跳到五幅图解中的任意一幅。
+- 教程可按步骤跳转，页面向下滚动后保留紧凑步骤栏。窄屏可先展开准备清单，再按步骤阅读。
+- [提交计算任务](https://hypho.github.io/isingq-help-modern/#api) 支持直接复制接口地址和筛选字段。通过顶栏暂时切到其他栏目再回来，页面在本次打开期间保留筛选条件、示例语言与阅读位置。
+- [特征选择](https://hypho.github.io/isingq-help-modern/#case3) 和 [离线沙盒](https://hypho.github.io/isingq-help-modern/#sandbox) 支持全屏。Esc 先退出全屏，再关闭弹窗。
+
 ## 建议试用
 
 - [快速开始](https://hypho.github.io/isingq-help-modern/#intro?guide=1)　用点钞和称重理解两种计算思路，再看四个配送点如何建模。
